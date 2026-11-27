@@ -44,7 +44,7 @@
     font-family: var(--font-mono);
   }
 
-  /* ===== Override default Tailwind Typography styles ===== */
+  /* Override default Tailwind Typography styles */
   .app-prose {
     @apply prose;
 
@@ -84,6 +84,7 @@
       letter-spacing: -0.012em;
       margin-top: 2.3em;
       margin-bottom: 0.65em;
+      clear: right;
     }
 
     h3 {
@@ -108,6 +109,10 @@
 
     ul {
       @apply overflow-x-clip;
+    }
+
+    ul:has(.sidenote) {
+      overflow-x: visible;
     }
 
     li {
@@ -288,9 +293,114 @@
     pre {
       @apply focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-dashed;
     }
+
+    /* Wide and full-bleed breakout blocks (tables, figures, code) */
+    .wide,
+    .full {
+      position: relative;
+      inset-inline-start: 50%;
+      translate: -50% 0;
+      max-width: none;
+      clear: both;
+    }
+
+    .wide {
+      width: min(58rem, calc(100vw - 2.5rem));
+    }
+
+    .full {
+      width: min(74rem, calc(100vw - 2.5rem));
+    }
+
+    :is(.wide, .full) img {
+      @apply w-full;
+    }
+
+    /* Right-margin citations / sidenotes (Tufte / Distill style) */
+    sup a[data-footnote-ref] {
+      @apply px-[1px] font-app text-[0.72em] font-medium text-accent no-underline hover:underline;
+
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sidenote {
+      display: none;
+    }
+
+    .sidenote-break {
+      display: block;
+      height: 0.45em;
+    }
+
+    @media (min-width: 78rem) {
+      .sidenote {
+        float: right;
+        clear: right;
+        display: block;
+        width: 13rem;
+        margin-top: 0.15rem;
+        margin-bottom: 0.9rem;
+        margin-inline-end: -15.5rem;
+        font-family: var(--font-display);
+        font-size: 0.8125rem;
+        line-height: 1.52;
+        color: var(--ink-muted);
+        text-align: start;
+        transition: color 180ms var(--ease-out);
+
+        .sidenote-number {
+          margin-inline-end: 0.15em;
+          font-family: var(--font-app);
+          font-size: 0.78em;
+          font-weight: 500;
+          font-variant-numeric: tabular-nums;
+          color: var(--ink-muted);
+        }
+
+        a {
+          @apply text-ink-muted decoration-ink-muted/50 hover:text-accent hover:decoration-accent;
+        }
+      }
+
+      sup:has(a[data-footnote-ref]:hover, a[data-footnote-ref]:focus-visible)
+        + .sidenote {
+        color: var(--ink);
+      }
+
+      section[data-footnotes][data-all-sidenotes="true"] {
+        display: none;
+      }
+    }
+
+    @media (min-width: 86rem) {
+      .sidenote {
+        width: 15rem;
+        margin-inline-end: -18.25rem;
+      }
+    }
+
+    section[data-footnotes] {
+      @apply mt-12 border-t border-rule pt-6 text-[0.875rem] leading-[1.58] text-ink-muted;
+
+      ol {
+        @apply my-0 ps-5 text-ink-muted;
+      }
+
+      li {
+        @apply my-2;
+      }
+
+      li p {
+        @apply my-1 text-ink-muted;
+      }
+
+      a[data-footnote-backref] {
+        @apply ms-1 text-accent no-underline hover:underline;
+      }
+    }
   }
 
-  /* ===== Code Blocks & Syntax Highlighting ===== */
+  /* Code Blocks & Syntax Highlighting */
   .astro-code {
     @apply flex rounded-lg border border-rule bg-(--shiki-light-bg) text-(--shiki-light) outline-rule [&_span]:text-(--shiki-light);
   }

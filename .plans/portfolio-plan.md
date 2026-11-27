@@ -143,7 +143,12 @@ proportionally (**23 px** h2, **18.4 px** h3) over **17 px** Newsreader
 (`leading-[1.68]`) in a **42rem** column. Inline code uses borderless neutral tints
 (`0.83em`); Markdown tables render in **15 px Newsreader** with `booktabs` horizontal
 rules, tabular numbers, Markdown alignment support, automatic outer padding on
-highlighted rows via `:has()`, and a `rehypeWrapTables` scroll wrapper.
+highlighted rows via `:has()`, and a `rehypeWrapTables` scroll wrapper. Standard GFM
+footnotes hoist at build time via `rehypeSidenotes` into Tufte-style right-margin
+sidenotes at `>= 78rem` (0 JS, falling back to bottom footnotes on narrow screens).
+Tables, figures, and code blocks break out to `58rem` (`.wide`) or `74rem` (`.full`) via
+class or a preceding `<!-- wide -->` / `<!-- full -->` Markdown comment (`rehypeWideBlocks`);
+`PostTOC` fades out smoothly while a wide block overlaps the rail.
 
 ### Layout
 

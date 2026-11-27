@@ -21,6 +21,8 @@ import remarkToc from "remark-toc";
 import config from "./astro-paper.config";
 import { monokaiLightTheme } from "./src/utils/monokaiLightTheme";
 import { rehypeIgnoreMathml } from "./src/utils/rehypeIgnoreMathml";
+import { rehypeSidenotes } from "./src/utils/rehypeSidenotes";
+import { rehypeWideBlocks } from "./src/utils/rehypeWideBlocks";
 import { rehypeWrapTables } from "./src/utils/rehypeWrapTables";
 import { remarkHeadingIds } from "./src/utils/remarkHeadingIds";
 import { TOC_HEADING } from "./src/utils/tocHeading";
@@ -76,6 +78,8 @@ export default defineConfig({
         rehypeIgnoreMathml,
         rehypeCallouts,
         rehypeWrapTables,
+        rehypeWideBlocks,
+        rehypeSidenotes,
       ],
     }),
     shikiConfig: {

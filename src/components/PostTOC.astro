@@ -101,6 +101,24 @@ const hideInlineToc = `@media (min-width: 78rem) {
 <style is:global set:html={hideInlineToc}></style>
 
 <style>
+  .toc-zone {
+    transition:
+      opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+      translate 460ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0s;
+  }
+
+  .toc-zone[data-occluded="true"] {
+    opacity: 0;
+    translate: -8px 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 260ms var(--ease-out),
+      translate 260ms var(--ease-out),
+      visibility 0s linear 260ms;
+  }
+
   .toc-cue-bars {
     transition: opacity 220ms var(--ease-out) 80ms;
   }
@@ -191,9 +209,38 @@ const hideInlineToc = `@media (min-width: 78rem) {
     const isScrolledPast = () =>
       article ? article.getBoundingClientRect().top <= 120 : scrollY >= 240;
 
+    const isOccludedByWide = () => {
+      if (!article || getComputedStyle(zone).display === "none") return false;
+      const wideEls = article.querySelectorAll<HTMLElement>(".wide, .full");
+      if (wideEls.length === 0) return false;
+      // Use untransformed offset box so the -8px horizontal fade never shifts
+      // the boundary and causes jitter while scrolling across the threshold.
+      const tocTop = zone.offsetTop - 24;
+      const tocBottom = zone.offsetTop + zone.offsetHeight + 24;
+      const tocRight = zone.offsetLeft + zone.offsetWidth + 24;
+      for (const el of wideEls) {
+        const rect = el.getBoundingClientRect();
+        if (
+          rect.left < tocRight &&
+          rect.bottom > tocTop &&
+          rect.top < tocBottom
+        ) {
+          return true;
+        }
+      }
+      return false;
+    };
+
     const syncVisibility = () => {
+      const hasFocus = zone.contains(document.activeElement);
+      const occluded = !hasFocus && isOccludedByWide();
+      zone.dataset.occluded = String(occluded);
+      if (occluded) {
+        hovering = false;
+        return;
+      }
       // Keep open while hovered by mouse or while keyboard focus is inside.
-      if (hovering || zone.contains(document.activeElement)) {
+      if (hovering || hasFocus) {
         setVisible(true);
         return;
       }
@@ -233,7 +280,7 @@ const hideInlineToc = `@media (min-width: 78rem) {
     }
 
     zone.addEventListener("pointerenter", e => {
-      if (e.pointerType !== "mouse") return;
+      if (e.pointerType !== "mouse" || zone.dataset.occluded === "true") return;
       hovering = true;
       setVisible(true);
     });

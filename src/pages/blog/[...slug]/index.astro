@@ -307,6 +307,12 @@ const ogImage = ogImageUrl
       for (const codeBlock of codeBlocks) {
         const wrapper = document.createElement("div");
         wrapper.style.position = "relative";
+        for (const cls of ["wide", "full"]) {
+          if (codeBlock.classList.contains(cls)) {
+            codeBlock.classList.remove(cls);
+            wrapper.classList.add(cls);
+          }
+        }
 
         // transformerFileName sets `--file-name-offset` inline on `<pre>`.
         // Reading inline style avoids forcing a style recalculation per block.
