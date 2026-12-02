@@ -166,7 +166,7 @@ highlighted rows via `:has()`, and a `rehypeWrapTables` scroll wrapper.
 - **Hero/About:** `about.md` prose (`65ch`) on the left (so tty3 `about.txt` and JSON-LD
   share one source); centered identity rail (`15.5rem`) on the right with square portrait,
   single-line name (`h1`), **AI Researcher** role, `Curriculum vitae` link, and centered
-  contact links (`Email`, `X`, `LinkedIn`, `Scholar`, `HackMD`, `GitHub`). Outbound links
+  contact links (`Email`, `X`, `LinkedIn`, `Scholar`, `GitHub`). Outbound links
   carry borderless domain-matched monochrome SVG icons (`ExternalLink.astro`).
 - **News:** Curated list in `news.yml` using `MMM YYYY` dates. Shows the latest 5 rows
   with older entries behind a `<details>` toggle (0 JS).
@@ -225,7 +225,8 @@ highlighted rows via `:has()`, and a `rehypeWrapTables` scroll wrapper.
 - **Writing:** Moved off `/` onto `/blog` (2026-11-19). `/blog` lists on-site posts
   plus a **VNOI Magazine** sub-list ("Virtual Tree / Cây ảo", 2024; "Kỹ thuật tinh tế
   về phép Xor", 2023). HackMD `:::spoiler` containers port to `<details><summary>`.
-- **Contact:** Inline labelled links in the Hero (email, GitHub, LinkedIn, X, Google Scholar, HackMD).
+- **Contact:** Inline labelled links in the Hero (email, GitHub, LinkedIn, X, Google Scholar).
+  HackMD was dropped (2026-12-02).
 
 ## 4. Stack (verified current, 2026-08)
 

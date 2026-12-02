@@ -49,11 +49,6 @@ export default defineAstroPaperConfig({
       linkTitle: "Browse my publications on Google Scholar",
     },
     {
-      name: "hackmd",
-      url: "https://hackmd.io/@minhnguyent546",
-      linkTitle: "Read my notes on HackMD",
-    },
-    {
       name: "github",
       url: "https://github.com/minhnguyent546",
       linkTitle: "Browse my repositories on GitHub",
