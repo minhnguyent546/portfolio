@@ -97,7 +97,10 @@ const tocHtml = (remarkPluginFrontmatter.tocHtml ?? {}) as Record<
 >;
 const tocHeadings = headings
   .filter(
-    h => (h.depth === 2 || h.depth === 3) && !tocHeadingPattern.test(h.text)
+    h =>
+      (h.depth === 2 || h.depth === 3) &&
+      h.slug !== "footnote-label" &&
+      !tocHeadingPattern.test(h.text)
   )
   .map(h => ({ ...h, html: tocHtml[h.slug] }));
 
@@ -275,7 +278,7 @@ const ogImage = ogImageUrl
         )
       );
       for (const heading of headings) {
-        if (!heading.id) continue;
+        if (!heading.id || heading.id === "footnote-label") continue;
         heading.classList.add("group");
         const link = document.createElement("a");
         link.className =
