@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="220" viewBox="0 0 760 220" role="img" aria-label="High-level workflow of the multi-turn DataMate QA agent">
+  <defs>
+    <style>
+      .sans { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .mono { font-family: "Source Code Pro", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .heading { font-size: 14.5px; font-weight: 600; fill: #111110; }
+      .label { font-size: 12.5px; font-weight: 600; fill: #1a1a19; }
+      .small { font-size: 12px; fill: #5c5c58; }
+      .tool { font-size: 12px; font-weight: 500; fill: #1f1f1e; }
+      .tool-accent { font-size: 12px; font-weight: 600; fill: #2c5f8a; }
+
+      .flow {
+        stroke-dasharray: 4 4;
+        stroke-dashoffset: 0;
+        animation: dash 1.2s linear infinite;
+      }
+
+      .pulse-in { animation: step-in 7.5s ease-in-out infinite; }
+      .pulse-lm { animation: step-lm 7.5s ease-in-out infinite; }
+      .pulse-call { animation: step-call 7.5s ease-in-out infinite; }
+      .pulse-tools { animation: step-tools 7.5s ease-in-out infinite; }
+      .pulse-result { animation: step-result 7.5s ease-in-out infinite; }
+      .pulse-submit { animation: step-submit 7.5s ease-in-out infinite; }
+      .pulse-out { animation: step-out 7.5s ease-in-out infinite; }
+      .pulse-vote { animation: step-vote 7.5s ease-in-out infinite; }
+
+      @keyframes dash {
+        to { stroke-dashoffset: -16; }
+      }
+
+      @keyframes step-in {
+        0%, 22%, 100% { stroke: #c2c1ba; }
+        6%, 16% { stroke: #2c5f8a; }
+      }
+
+      @keyframes step-lm {
+        0%, 14%, 64%, 100% { stroke: #aeada6; }
+        20%, 28%, 48%, 58% { stroke: #2c5f8a; }
+      }
+
+      @keyframes step-call {
+        0%, 22%, 44%, 100% { opacity: 0.45; }
+        26%, 38% { opacity: 1; }
+      }
+
+      @keyframes step-tools {
+        0%, 24%, 48%, 100% { fill: #f1f1ed; stroke: #dcdcd6; }
+        30%, 42% { fill: #eaf1f6; stroke: #8fb3cf; }
+      }
+
+      @keyframes step-result {
+        0%, 40%, 60%, 100% { opacity: 0.45; }
+        44%, 54% { opacity: 1; }
+      }
+
+      @keyframes step-submit {
+        0%, 54%, 76%, 100% { fill: #eaf1f6; stroke: #8fb3cf; }
+        60%, 70% { fill: #dce9f3; stroke: #2c5f8a; }
+      }
+
+      @keyframes step-out {
+        0%, 66%, 86%, 100% { stroke: #c2c1ba; }
+        72%, 80% { stroke: #2c5f8a; }
+      }
+
+      @keyframes step-vote {
+        0%, 78%, 96%, 100% { stroke: #aeada6; }
+        84%, 92% { stroke: #2c5f8a; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow,
+        .pulse-in,
+        .pulse-lm,
+        .pulse-call,
+        .pulse-tools,
+        .pulse-result,
+        .pulse-submit,
+        .pulse-out,
+        .pulse-vote {
+          animation: none;
+          stroke-dasharray: none;
+          opacity: 1;
+        }
+      }
+    </style>
+    <marker id="arrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 7 4 L 0 7 z" fill="#9a9992"/>
+    </marker>
+    <marker id="arrow-active" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 7 4 L 0 7 z" fill="#2c5f8a"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="220" fill="#f1f1ed"/>
+
+  <!-- Column headers -->
+  <text x="24" y="34" class="sans heading">1. Inputs</text>
+  <text x="224" y="34" class="sans heading">2. Multi-turn loop (~10 turns)</text>
+  <text x="556" y="34" class="sans heading">3. Output</text>
+
+  <!-- 1. Inputs -->
+  <rect x="24" y="46" width="172" height="150" rx="4" fill="#ffffff" stroke="#c2c1ba" stroke-width="1.2" class="pulse-in"/>
+  <text x="40" y="77" class="mono label">rulebook</text>
+  <line x1="40" y1="91" x2="180" y2="91" stroke="#eae9e4" stroke-width="1"/>
+  <text x="40" y="111" class="mono label">business_card</text>
+  <line x1="40" y1="125" x2="180" y2="125" stroke="#eae9e4" stroke-width="1"/>
+  <text x="40" y="145" class="mono label">as_of_date</text>
+  <line x1="40" y1="159" x2="180" y2="159" stroke="#eae9e4" stroke-width="1"/>
+  <text x="40" y="179" class="mono label">question</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="200" y1="121" x2="219" y2="121" stroke="#2c5f8a" stroke-width="1.3" class="flow" marker-end="url(#arrow-active)"/>
+
+  <!-- 2. Agent loop -->
+  <rect x="224" y="46" width="304" height="150" rx="4" fill="#e4e3dd" stroke="#c2c1ba" stroke-width="1.1"/>
+
+  <rect x="236" y="58" width="280" height="34" rx="3.5" fill="#ffffff" stroke="#aeada6" stroke-width="1.2" class="pulse-lm"/>
+  <text x="376" y="79" text-anchor="middle" class="mono label">MiMo-V2.6-Distill-Qwen-9B</text>
+
+  <g class="pulse-call">
+    <line x1="324" y1="92" x2="324" y2="115" stroke="#2c5f8a" stroke-width="1.2" class="flow" marker-end="url(#arrow-active)"/>
+    <text x="316" y="108" text-anchor="end" class="sans small">call</text>
+  </g>
+
+  <g class="pulse-result">
+    <line x1="428" y1="118" x2="428" y2="95" stroke="#2c5f8a" stroke-width="1.2" class="flow" marker-end="url(#arrow-active)"/>
+    <text x="436" y="108" class="sans small">result</text>
+  </g>
+
+  <rect x="236" y="118" width="280" height="66" rx="3.5" fill="#ffffff" stroke="#c2c1ba" stroke-width="1.1"/>
+
+  <rect x="255" y="128" width="46" height="22" rx="3" fill="#f1f1ed" stroke="#dcdcd6" stroke-width="1" class="pulse-tools"/>
+  <text x="278" y="143" text-anchor="middle" class="mono tool">sql</text>
+
+  <rect x="309" y="128" width="68" height="22" rx="3" fill="#f1f1ed" stroke="#dcdcd6" stroke-width="1" class="pulse-tools"/>
+  <text x="343" y="143" text-anchor="middle" class="mono tool">python</text>
+
+  <rect x="385" y="128" width="112" height="22" rx="3" fill="#f1f1ed" stroke="#dcdcd6" stroke-width="1" class="pulse-tools"/>
+  <text x="441" y="143" text-anchor="middle" class="mono tool">find_values</text>
+
+  <rect x="272" y="156" width="128" height="22" rx="3" fill="#f1f1ed" stroke="#dcdcd6" stroke-width="1" class="pulse-tools"/>
+  <text x="336" y="171" text-anchor="middle" class="mono tool">resolve_period</text>
+
+  <rect x="408" y="156" width="72" height="22" rx="3" fill="#eaf1f6" stroke="#8fb3cf" stroke-width="1" class="pulse-submit"/>
+  <text x="444" y="171" text-anchor="middle" class="mono tool-accent">submit</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="532" y1="121" x2="551" y2="121" stroke="#2c5f8a" stroke-width="1.3" class="flow" marker-end="url(#arrow-active)"/>
+
+  <!-- 3. Output -->
+  <rect x="556" y="46" width="180" height="60" rx="4" fill="#ffffff" stroke="#c2c1ba" stroke-width="1.2" class="pulse-out"/>
+  <text x="646" y="72" text-anchor="middle" class="mono label">Typed JSON</text>
+  <text x="646" y="90" text-anchor="middle" class="sans small">value or abstain</text>
+
+  <line x1="646" y1="106" x2="646" y2="133" stroke="#2c5f8a" stroke-width="1.2" class="flow" marker-end="url(#arrow-active)"/>
+
+  <rect x="556" y="136" width="180" height="60" rx="4" fill="#ffffff" stroke="#aeada6" stroke-width="1.2" class="pulse-vote"/>
+  <text x="646" y="162" text-anchor="middle" class="sans label">Majority vote</text>
+  <text x="646" y="180" text-anchor="middle" class="sans small">up to 3 rollouts</text>
+</svg>

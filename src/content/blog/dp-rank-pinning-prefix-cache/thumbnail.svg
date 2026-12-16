@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-label="Horizontal swimlane diagram contrasting 3-turn round-robin bouncing between R0 and R1 against pinned turns staying on R0">
+  <!-- Clean white ground -->
+  <rect width="640" height="400" fill="#ffffff"/>
+
+  <!-- Horizontal divider between Top (round-robin) and Bottom (pinned) -->
+  <line x1="28" y1="200" x2="612" y2="200" stroke="#e8ecf1" stroke-width="2"/>
+
+  <!-- ==================== TOP: ROUND-ROBIN ==================== -->
+  <!-- Rank track guides -->
+  <line x1="92" y1="86" x2="604" y2="86" stroke="#e6ebf0" stroke-width="4" stroke-linecap="round"/>
+  <line x1="92" y1="152" x2="604" y2="152" stroke="#e6ebf0" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Rank labels -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="24" font-weight="700" dominant-baseline="central" fill="#7a8391">
+    <text x="30" y="86">R0</text>
+    <text x="30" y="152">R1</text>
+  </g>
+
+  <!-- Section tag -->
+  <text x="604" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="24" font-weight="700" text-anchor="end" fill="#de613e">round-robin</text>
+
+  <!-- Bounce path T1(R0) -> T2(R1) -> T3(R0) -->
+  <path d="M 164 86 C 208 86, 200 152, 240 152 M 342 152 C 384 152, 378 86, 420 86" fill="none" stroke="#f07c5a" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round"/>
+
+  <!-- T1 on R0: [M] -->
+  <rect x="116" y="63" width="44" height="46" rx="8" fill="#ffd6c7" stroke="#eb7350" stroke-width="2.6"/>
+
+  <!-- T2 on R1: [M][M] -->
+  <rect x="244" y="129" width="44" height="46" rx="8" fill="#ffd6c7" stroke="#eb7350" stroke-width="2.6"/>
+  <rect x="294" y="129" width="44" height="46" rx="8" fill="#ffd6c7" stroke="#eb7350" stroke-width="2.6"/>
+
+  <!-- T3 on R0: [H][M][M] -->
+  <rect x="424" y="63" width="44" height="46" rx="8" fill="#c2f0df" stroke="#38b08c" stroke-width="2.6"/>
+  <rect x="474" y="63" width="44" height="46" rx="8" fill="#ffd6c7" stroke="#eb7350" stroke-width="2.6"/>
+  <rect x="524" y="63" width="44" height="46" rx="8" fill="#ffd6c7" stroke="#eb7350" stroke-width="2.6"/>
+
+  <!-- ==================== BOTTOM: PINNED ==================== -->
+  <!-- Pinned highlight band on R0 -->
+  <rect x="92" y="254" width="512" height="70" rx="12" fill="#f1fbf7" stroke="#5bc7a6" stroke-width="2"/>
+  <line x1="92" y1="358" x2="604" y2="358" stroke="#e6ebf0" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 8"/>
+
+  <!-- Rank labels -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="24" font-weight="700" dominant-baseline="central">
+    <text x="30" y="289" fill="#279977">R0</text>
+    <text x="30" y="358" fill="#b5bdc9">R1</text>
+  </g>
+
+  <!-- Section tag -->
+  <text x="604" y="236" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="24" font-weight="700" text-anchor="end" fill="#279977">pinned</text>
+
+  <!-- Straight continuous cache rail connecting T1 -> T2 -> T3 on R0 -->
+  <line x1="138" y1="289" x2="546" y2="289" stroke="#4cc4a0" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- T1 on R0: [M] -->
+  <rect x="116" y="266" width="44" height="46" rx="8" fill="#ffd6c7" stroke="#eb7350" stroke-width="2.6"/>
+
+  <!-- T2 on R0: [H][M] -->
+  <rect x="244" y="266" width="44" height="46" rx="8" fill="#c2f0df" stroke="#38b08c" stroke-width="2.6"/>
+  <rect x="294" y="266" width="44" height="46" rx="8" fill="#ffd6c7" stroke="#eb7350" stroke-width="2.6"/>
+
+  <!-- T3 on R0: [H][H][M] -->
+  <rect x="424" y="266" width="44" height="46" rx="8" fill="#c2f0df" stroke="#38b08c" stroke-width="2.6"/>
+  <rect x="474" y="266" width="44" height="46" rx="8" fill="#c2f0df" stroke="#38b08c" stroke-width="2.6"/>
+  <rect x="524" y="266" width="44" height="46" rx="8" fill="#ffd6c7" stroke="#eb7350" stroke-width="2.6"/>
+</svg>
