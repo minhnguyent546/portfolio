@@ -1,30 +1,124 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import type { APIRoute } from "astro";
 import { experimental_getFontFileURL, fontData } from "astro:assets";
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 import satori from "satori";
 import sharp from "sharp";
 import config from "@/config";
 import { getFontPathByWeight } from "@/utils/getFontPathByWeight";
 import { getPostSlug } from "@/utils/getPostPaths";
+import { getTranslation } from "@/utils/getTranslation";
+
+const OG_WIDTH = 1200;
+const OG_HEIGHT = 630;
+const THUMB_MAX_WIDTH = 1120;
+const THUMB_MAX_HEIGHT = 560;
+// 4x the 72 dpi SVG default so 640x400 vector diagrams downsample crisply.
+const SVG_DENSITY = 288;
+
+async function resolveThumbnailPath(postFilePath: string): Promise<string> {
+  const source = await readFile(postFilePath, "utf8");
+  const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1];
+  const rawThumbnail = frontmatter
+    ?.match(/^thumbnail:\s*["']?([^"'\r\n#]+?)["']?\s*(?:#.*)?$/m)?.[1]
+    ?.trim();
+
+  if (!rawThumbnail) {
+    throw new Error(`Could not resolve thumbnail path from ${postFilePath}`);
+  }
+
+  return path.resolve(path.dirname(postFilePath), rawThumbnail);
+}
+
+async function renderThumbnailOg(thumbnailPath: string): Promise<Buffer> {
+  const input = await readFile(thumbnailPath);
+  const options = thumbnailPath.endsWith(".svg")
+    ? { density: SVG_DENSITY }
+    : undefined;
+
+  const rendered = await sharp(input, options)
+    .resize(THUMB_MAX_WIDTH, THUMB_MAX_HEIGHT, { fit: "inside" })
+    .png()
+    .toBuffer();
+
+  const { data } = await sharp(rendered)
+    .extract({ left: 0, top: 0, width: 1, height: 1 })
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+
+  return sharp({
+    create: {
+      width: OG_WIDTH,
+      height: OG_HEIGHT,
+      channels: 4,
+      background: {
+        r: data[0],
+        g: data[1],
+        b: data[2],
+        alpha: data[3] / 255,
+      },
+    },
+  })
+    .composite([{ input: rendered, gravity: "center" }])
+    .png()
+    .toBuffer();
+}
+
+type RouteProps = {
+  post: CollectionEntry<"blog">;
+  thumbnailSourceFilePath?: string;
+};
 
 export async function getStaticPaths() {
   if (!config.features.dynamicOgImage) {
     return [];
   }
 
-  const posts = await getCollection("blog").then(p =>
-    p.filter(({ data }) => !data.draft && !data.ogImage)
-  );
+  const allPosts = await getCollection("blog");
+  const posts = allPosts.filter(({ data }) => !data.draft && !data.ogImage);
 
-  return posts.map(post => ({
-    params: { slug: getPostSlug(post.id, post.filePath) },
-    props: post,
-  }));
+  return posts.map(post => {
+    const translation = post.data.thumbnail
+      ? undefined
+      : getTranslation(post, allPosts);
+    const thumbnailSource = post.data.thumbnail
+      ? post
+      : translation?.data.thumbnail
+        ? translation
+        : undefined;
+
+    if (thumbnailSource && !thumbnailSource.filePath) {
+      throw new Error(
+        `Missing filePath for blog entry "${thumbnailSource.id}".`
+      );
+    }
+
+    return {
+      params: { slug: getPostSlug(post.id, post.filePath) },
+      props: {
+        post,
+        thumbnailSourceFilePath: thumbnailSource?.filePath,
+      } satisfies RouteProps,
+    };
+  });
 }
 
 export const GET: APIRoute = async ({ props, url }) => {
   if (!config.features.dynamicOgImage) {
     return new Response(null, { status: 404, statusText: "Not found" });
+  }
+
+  const { post, thumbnailSourceFilePath } = props as RouteProps;
+
+  if (thumbnailSourceFilePath) {
+    const thumbnailPath = await resolveThumbnailPath(thumbnailSourceFilePath);
+    const pngBuffer = await renderThumbnailOg(thumbnailPath);
+
+    return new Response(new Uint8Array(pngBuffer), {
+      headers: { "Content-Type": "image/png" },
+    });
   }
 
   const fonts = fontData["--font-archivo-og"];
@@ -110,7 +204,7 @@ export const GET: APIRoute = async ({ props, url }) => {
                           maxHeight: "84%",
                           overflow: "hidden",
                         },
-                        children: props.data.title,
+                        children: post.data.title,
                       },
                     },
                     {
@@ -143,7 +237,7 @@ export const GET: APIRoute = async ({ props, url }) => {
                                       overflow: "hidden",
                                       fontWeight: "bold",
                                     },
-                                    children: props.data.author,
+                                    children: post.data.author,
                                   },
                                 },
                               ],
