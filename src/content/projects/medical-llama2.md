@@ -1,7 +1,7 @@
 ---
 title: medical-llama2
 summary: >
-  Med-Alpaca-2-7b-chat, a medical QA model fine-tuned from LLaMA 2 7B with
+  Med-Alpaca-2-7b-chat, a medical QA model fine-tuned from Llama 2 7B with
   QLoRA and DDP across multiple GPUs, then quantized and served locally via
   llama.cpp with a live demo on Hugging Face Spaces.
 stack:

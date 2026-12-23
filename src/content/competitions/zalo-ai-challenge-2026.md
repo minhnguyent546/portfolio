@@ -20,5 +20,5 @@ LoRA fine-tuning on 4,145 teacher trajectories raised Penalized Accuracy on 173
 held-out training questions by +0.150 (95% CI +0.102 to +0.202). Quantizing the
 backbone to INT8 weights (W8A16) increased generation throughput by 21% and
 expanded the KV cache pool by 2.7×, retaining 97.2% top-1 agreement with BF16
-(mean KL divergence 0.0124). Built with DSPy, DuckDB, SGLang, TRL, PEFT (LoRA),
+(mean KL divergence 0.0124). Built with DSPy, DuckDB, SGLang, TRL, PEFT,
 LLM Compressor, and Docker.

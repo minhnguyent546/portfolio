@@ -10,8 +10,8 @@ quantization, retrieval-augmented generation, and low-latency model serving.
 
 My papers cover a **vision-language model** for Vietnamese image-text retrieval,
 transparent educational question answering, and _model soups_ for Mekong Delta
-heritage image classification. Outside formal papers, I build post-training
-(RLVR/SFT) and evaluation pipelines, distributed and TPU training setups, and
+heritage image classification. Outside formal papers, I build RLVR and SFT
+post-training and evaluation pipelines, distributed and TPU training setups, and
 retrieval-augmented QA systems over technical documents and structured data.
 
 I also have a background in competitive programming. I competed in ICPC contests
