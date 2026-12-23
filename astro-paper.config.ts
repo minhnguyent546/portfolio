@@ -5,7 +5,7 @@ export default defineAstroPaperConfig({
     url: "https://minhnguyent546.io.vn",
     title: "Minh-Thien Nguyen",
     description:
-      "AI Researcher focusing on neuro-symbolic reasoning, inference-time scaling, multimodal representation learning, and optimal transport.",
+      "AI Researcher focusing on LLM post-training, neuro-symbolic reasoning, inference-time scaling, and multimodal representation learning.",
     author: "Minh-Thien Nguyen",
     profile: "https://minhnguyent546.io.vn",
     ogImage: "default-og.jpg",
