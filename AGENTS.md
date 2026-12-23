@@ -6,7 +6,7 @@ Personal website and blog for Minh-Thien Nguyen (`minhnguyent546.io.vn`). Static
 
 - `.plans/portfolio-plan.md`: architecture, stack, content inventory, and rejected options. **Read this first.**
 - `.research/`: background research reports (`2026-08-01-*.md`). Read a report only when you need it.
-- `.agents/skills/`: repo-local skills (`hallmark`, `cp-article-writing`, `hackmd-blog-port`, `generate-release-notes`, `web-design-guidelines`).
+- `.agents/skills/`: repo-local skills.
 
 Keep `.plans/portfolio-plan.md` current. When a decision changes during implementation, update the plan in the same change.
 
