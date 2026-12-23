@@ -13,5 +13,5 @@ stack:
   - FastAPI
   - AWS
 repo: https://github.com/minhnguyent546/seas
-order: 2
+order: 3
 ---

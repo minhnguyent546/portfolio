@@ -206,6 +206,7 @@ class or a preceding `<!-- wide -->` / `<!-- full -->` Markdown comment (`rehype
   - **Viettel AI Race 2025** — Multimodal extraction and hybrid dense-sparse RAG pipeline for technical PDFs (87.05 extraction score). Code.
     Month-only date (2025-11); top 5 in round 1, top 3 in rounds 2–3 on the public leaderboard, 91.2% round-3 accuracy, 4× faster with vLLM.
 - **Projects** (framed around engineering decisions, scale, and headline numbers):
+  CoTu-StructIF (Qwen3.5-2B RLVR post-training in TRL on 6,540 prompts; 14 benchmarks: IFStruct 61.2% +28.2 pp, strict JSONSchemaBench 76.2% +33.4 pp beating Qwen3.5-4B 67.8%, IFEval 75.6% +8.9 pp, preserving GPQA Diamond/MMLU-Pro/GSM-Plus; HF model) ·
   ViREx-Bench (inference-time scaling benchmark, 7 strategies across 8 LLMs, Report link) ·
   seas (async FastAPI/LangChain/Qdrant/AWS, 4.7 s streaming, MRR@10 0.184→0.701, 0.771 Recall@10, 0.713 NDCG@10) ·
   medical-llama2 (LLaMA 2 7B QLoRA + DDP, llama.cpp, HF Spaces demo) ·

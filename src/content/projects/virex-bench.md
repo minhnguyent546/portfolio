@@ -15,6 +15,6 @@ repo: https://github.com/minhnguyent546/ViREx-Bench
 links:
   - label: Report
     url: https://drive.google.com/file/d/1eQCaAq8LWyAFn7IxNFEOatuT3a7snMx0/view?usp=sharing
-order: 1
+order: 2
 featured: true
 ---

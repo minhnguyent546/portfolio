@@ -18,5 +18,5 @@ repo: https://github.com/minhnguyent546/medical-llama2
 links:
   - label: Demo
     url: https://huggingface.co/spaces/minhnguyent546/Med-Alpaca-2-7b-chat
-order: 3
+order: 4
 ---
